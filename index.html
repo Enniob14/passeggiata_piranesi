@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Virtuale Piranesi - Web App</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* CAMBIO FONT: Stack di font standard eleganti (Palatino / Times) */
+        body { 
+            font-family: "Palatino Linotype", "Palatino", "Book Antiqua", "Times New Roman", Times, serif; 
+            margin: 0; 
+            display: flex; 
+            height: 100vh; 
+            background: #0a0a0a; 
+            color: #f5f5f5; 
+        }
+
+        #sidebar { 
+            width: 320px; 
+            background: #1a1a1a; 
+            border-right: 1px solid #d4af37; 
+            padding: 20px; 
+            overflow-y: auto; 
+        }
+
+        #main-content { flex-grow: 1; display: flex; flex-direction: column; }
+        
+        #map { 
+            height: 60%; 
+            width: 100%; 
+            border-bottom: 2px solid #d4af37; 
+        }
+
+        #details { 
+            padding: 25px; 
+            height: 40%; 
+            overflow-y: auto; 
+            background: #000; 
+        }
+        
+        .tappa-item { 
+            padding: 15px; 
+            margin-bottom: 12px; 
+            border: 1px solid #333; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            transition: 0.3s;
+        }
+
+        .tappa-item:hover { background: #222; border-color: #d4af37; }
+        
+        .tappa-item.active { 
+            border-color: #d4af37; 
+            background: #222; 
+            box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.2); 
+        }
+        
+        .quote-box { 
+            background: #1a1a1a; 
+            color: #d4af37; 
+            padding: 18px; 
+            border-left: 5px solid #5d4037; 
+            margin-top: 15px; 
+            font-style: italic; 
+        }
+
+        .data-box { 
+            background: #222; 
+            color: #f5f5f5; 
+            padding: 15px; 
+            border-left: 5px solid #d4af37; 
+            margin-top: 10px; 
+            font-size: 0.9em; 
+        }
+        
+        h1, h2 { 
+            color: #d4af37; 
+            margin-top: 0; 
+            /* Font specifico per i titoli per maggiore enfasi */
+            font-family: "Palatino", "Times New Roman", serif;
+        }
+
+        .progress-bar { 
+            height: 4px; 
+            background: #d4af37; 
+            width: 0%; 
+            transition: width 0.4s; 
+        }
+
+        small { color: #888; }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <h1>Piranesi</h1>
+    <p style="color: #a3a3a3; font-size: 0.9em; margin-top: -10px; margin-bottom: 25px;">Tour Virtuale: Magnificenza Romana</p>
+    <div id="timeline"></div>
+</div>
+
+<div id="main-content">
+    <div class="progress-bar" id="progress"></div>
+    <div id="map"></div>
+    <div id="details">
+        <h2 id="tappa-nome">Seleziona una tappa per iniziare il tour</h2>
+        <p id="tappa-desc">Esplora le 4 tappe fondamentali dell'itinerario piranesiano cliccando sul menu a sinistra.</p>
+        <div id="tappa-esperienza"></div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    let currentData = null;
+    let markers = [];
+    
+    // Inizializzazione mappa
+    let map = L.map('map').setView([41.8902, 12.4850], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    async function initApp() {
+        try {
+            const response = await fetch('data.json');
+            const data = await response.json();
+            currentData = data.itinerari[0];
+            renderTimeline();
+            loadTappa(0); 
+        } catch (e) { 
+            console.error("Errore caricamento data.json:", e); 
+            document.getElementById('tappa-desc').innerHTML = "<span style='color:red'>Errore caricamento dati. Controlla il nome del file (data.json) e usa Live Server.</span>";
+        }
+    }
+
+    function renderTimeline() {
+        const container = document.getElementById('timeline');
+        currentData.tappe.forEach((t, i) => {
+            const div = document.createElement('div');
+            div.className = 'tappa-item';
+            div.id = `item-${i}`;
+            div.innerHTML = `<strong>${t.numero}.</strong> ${t.nome} <br> <small>${t.orario_consigliato}</small>`;
+            div.onclick = () => loadTappa(i);
+            container.appendChild(div);
+        });
+    }
+
+    function loadTappa(index) {
+        const tappa = currentData.tappe[index];
+        
+        // Gestione stato attivo sidebar
+        document.querySelectorAll('.tappa-item').forEach(el => el.classList.remove('active'));
+        document.getElementById(`item-${index}`).classList.add('active');
+
+        // Aggiornamento testi e barra progresso
+        document.getElementById('tappa-nome').innerText = tappa.nome;
+        document.getElementById('tappa-desc').innerText = tappa.descrizione_storica;
+        document.getElementById('progress').style.width = ((index + 1) / currentData.tappe.length * 100) + "%";
+
+        // Aggiornamento pannello esperienza
+        const esp = document.getElementById('tappa-esperienza');
+        let citazioneText = "";
+        
+        // Recupero citazione corretta dai metadati
+        if (tappa.esperienza_culturale.letteratura) {
+            citazioneText = tappa.esperienza_culturale.letteratura.citazione;
+        } else if (tappa.esperienza_culturale.architettura) {
+            citazioneText = tappa.esperienza_culturale.architettura.citazione;
+        }
+
+        esp.innerHTML = `
+            <div class="quote-box">
+                <em style="font-size: 1.1em;">"${citazioneText}"</em><br>
+                <small style="display: block; margin-top: 10px;">— G.B. Piranesi, Vedutista e Architetto</small>
+            </div>
+            <div class="data-box">
+                <strong>Atmosfera:</strong> ${tappa.esperienza_culturale.atmosfera.emozione_target}<br>
+                <strong>Luce:</strong> ${tappa.esperienza_culturale.atmosfera.luce}
+            </div>
+        `;
+
+        // Movimento mappa e marker
+        map.setView(tappa.coordinate, 16);
+        markers.forEach(m => map.removeLayer(m));
+        const marker = L.marker(tappa.coordinate).addTo(map)
+            .bindPopup(`<b>${tappa.nome}</b>`).openPopup();
+        markers.push(marker);
+    }
+
+    initApp();
+</script>
+</body>
+</html>

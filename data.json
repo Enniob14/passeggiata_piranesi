@@ -1,0 +1,78 @@
+{
+  "itinerari": [
+    {
+      "id": "piranesi_roma",
+      "nome": "Roma tra le incisioni di Piranesi",
+      "sottotitolo": "Magnificenza e Ingegneria delle Rovine",
+      "personaggio": {
+        "nome": "Giovanni Battista Piranesi",
+        "biografia_breve": "Incisore e architetto del XVIII secolo, teorico della magnificenza romana."
+      },
+      "categoria": "Architettura",
+      "durata_totale_ore": 4,
+      "distanza_totale_km": 3.5,
+      "tappe": [
+        {
+          "numero": 1,
+          "nome": "Piazza dei Cavalieri di Malta",
+          "coordinate": [41.8825, 12.4784],
+          "orario_consigliato": "14:30",
+          "descrizione_storica": "L'unica opera architettonica realizzata da Piranesi. Una piazza-teatro carica di simboli esoterici.",
+          "esperienza_culturale": {
+            "letteratura": {
+              "opera": "Santa Maria del Priorato",
+              "citazione": "Qui la pietra non è solo muro, ma un apparato scenografico che parla attraverso i simboli."
+            },
+            "musica": { "brano": "Adagio in Sol Minore", "autore": "T. Albinoni" },
+            "atmosfera": { "emozione_target": "Mistero" }
+          }
+        },
+        {
+          "numero": 2,
+          "nome": "Colosseo",
+          "coordinate": [41.8902, 12.4922],
+          "orario_consigliato": "15:30",
+          "descrizione_storica": "Simbolo del Sublime e della forza del tempo che erode la pietra.",
+          "esperienza_culturale": {
+            "letteratura": {
+              "opera": "Le Antichità Romane",
+              "citazione": "Rovine che superano in grandezza le città dei viventi."
+            },
+            "musica": { "brano": "Sinfonia n. 3", "autore": "Beethoven" },
+            "atmosfera": { "emozione_target": "Sublime" }
+          }
+        },
+        {
+          "numero": 3,
+          "nome": "Foro Romano",
+          "coordinate": [41.8925, 12.4853],
+          "orario_consigliato": "16:30",
+          "descrizione_storica": "Il Campo Vaccino, dove la gloria di Roma emergeva dal fango.",
+          "esperienza_culturale": {
+            "letteratura": {
+              "opera": "Veduta del Campo Vaccino",
+              "citazione": "La gloria di Roma giace sotto i piedi dei pastori."
+            },
+            "musica": { "brano": "Gymnopédie No. 1", "autore": "E. Satie" },
+            "atmosfera": { "emozione_target": "Riflessione" }
+          }
+        },
+        {
+          "numero": 4,
+          "nome": "Pantheon",
+          "coordinate": [41.8986, 12.4769],
+          "orario_consigliato": "17:30",
+          "descrizione_storica": "Il culmine dell'ingegneria antica studiato da Piranesi per la sua statica millimetrica.",
+          "esperienza_culturale": {
+            "letteratura": {
+              "opera": "Osservazioni sopra la Lettera di M. Mariette",
+              "citazione": "Questa mole non è solo di sasso, è di calcolo."
+            },
+            "musica": { "brano": "Toccata e Fuga", "autore": "J.S. Bach" },
+            "atmosfera": { "emozione_target": "Stupore Tecnico" }
+          }
+        }
+      ]
+    }
+  ]
+}
