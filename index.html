@@ -3,189 +3,644 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tour Virtuale Piranesi - Web App</title>
+    <title>Passeggiata Piranesi - Web App</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
-        /* CAMBIO FONT: Stack di font standard eleganti (Palatino / Times) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         body { 
             font-family: "Palatino Linotype", "Palatino", "Book Antiqua", "Times New Roman", Times, serif; 
-            margin: 0; 
-            display: flex; 
-            height: 100vh; 
-            background: #0a0a0a; 
-            color: #f5f5f5; 
-        }
-
-        #sidebar { 
-            width: 320px; 
-            background: #1a1a1a; 
-            border-right: 1px solid #d4af37; 
-            padding: 20px; 
-            overflow-y: auto; 
-        }
-
-        #main-content { flex-grow: 1; display: flex; flex-direction: column; }
-        
-        #map { 
-            height: 60%; 
-            width: 100%; 
-            border-bottom: 2px solid #d4af37; 
-        }
-
-        #details { 
-            padding: 25px; 
-            height: 40%; 
-            overflow-y: auto; 
-            background: #000; 
+            background: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
         }
         
-        .tappa-item { 
-            padding: 15px; 
-            margin-bottom: 12px; 
-            border: 1px solid #333; 
-            cursor: pointer; 
-            border-radius: 6px; 
-            transition: 0.3s;
-        }
-
-        .tappa-item:hover { background: #222; border-color: #d4af37; }
-        
-        .tappa-item.active { 
-            border-color: #d4af37; 
-            background: #222; 
-            box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.2); 
+        /* === NAVIGATION BAR === */
+        #navbar {
+            background: #111111;
+            color: #d4af37;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #d4af37;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
         
-        .quote-box { 
-            background: #1a1a1a; 
-            color: #d4af37; 
-            padding: 18px; 
-            border-left: 5px solid #5d4037; 
-            margin-top: 15px; 
-            font-style: italic; 
-        }
-
-        .data-box { 
-            background: #222; 
-            color: #f5f5f5; 
-            padding: 15px; 
-            border-left: 5px solid #d4af37; 
-            margin-top: 10px; 
-            font-size: 0.9em; 
-        }
-        
-        h1, h2 { 
-            color: #d4af37; 
-            margin-top: 0; 
-            /* Font specifico per i titoli per maggiore enfasi */
+        #navbar h1 {
+            font-size: 1.5em;
+            color: #d4af37;
             font-family: "Palatino", "Times New Roman", serif;
         }
-
-        .progress-bar { 
-            height: 4px; 
-            background: #d4af37; 
-            width: 0%; 
-            transition: width 0.4s; 
+        
+        #nav-buttons button {
+            background: #d4af37;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        #nav-buttons button:hover {
+            background: #b5952f;
+            transform: translateY(-2px);
+        }
+        
+        /* === VIEWS === */
+        .view { display: none; }
+        .view.active { display: block; }
+        
+        /* === HOME VIEW (Selezione Itinerario) === */
+        #home-view {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        #home-view h2 {
+            text-align: center;
+            color: #d4af37;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        #home-view .subtitle {
+            text-align: center;
+            color: #a3a3a3;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        
+        .itinerari-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .itinerario-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .itinerario-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+        
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #d4af37;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .card-content { padding: 25px; }
+        
+        .card-content h3 {
+            color: #d4af37;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .card-subtitle {
+            color: #a3a3a3;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .card-description {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+        
+        .stat { text-align: center; }
+        .stat-value { font-size: 1.3em; font-weight: bold; color: #d4af37; }
+        .stat-label { font-size: 0.85em; color: #888; }
+        
+        .card-button {
+            width: 100%;
+            padding: 12px;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        /* === ITINERARY VIEW === */
+        #itinerary-view {
+            display: flex;
+            height: calc(100vh - 65px);
+        }
+        
+        /* Timeline Sidebar */
+        #timeline-sidebar {
+            width: 320px;
+            background: #111;
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+            border-right: 1px solid #d4af37;
+        }
+        
+        #timeline-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+            color: #d4af37;
+        }
+        
+        #progress-bar {
+            background: #333;
+            height: 6px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        #progress-fill {
+            background: #d4af37;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .timeline-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #1a1a1a;
+        }
+        
+        .timeline-item:hover { border-color: #d4af37; }
+        
+        .timeline-item.completed { border-left: 4px solid #8b7322; opacity: 0.8; }
+        .timeline-item.current {
+            border-left: 4px solid #d4af37;
+            background: #222;
+            box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+        .timeline-item.upcoming { border-left: 4px solid #444; opacity: 0.5; }
+        
+        .timeline-icon { font-size: 1.5em; margin-bottom: 5px; }
+        .timeline-time { font-size: 0.85em; color: #a3a3a3; }
+        .timeline-name { font-size: 1.05em; margin-top: 5px; color: #fff; font-weight: bold; }
+        
+        /* Main Content */
+        #itinerary-content { flex: 1; display: flex; flex-direction: column; }
+        #map-container { flex: 1; position: relative; border-bottom: 2px solid #d4af37; }
+        #map { width: 100%; height: 100%; }
+        
+        /* Dettagli Tappa */
+        #tappa-details {
+            height: 45%;
+            background: #000;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        #tappa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        #tappa-numero { font-size: 3em; color: #d4af37; font-weight: bold; }
+        #tappa-nome { flex: 1; margin: 0 20px; }
+        #tappa-nome h2 { color: #d4af37; font-size: 1.8em; }
+        #tappa-orario { text-align: right; }
+        #tappa-orario .time { font-size: 1.5em; color: #d4af37; font-weight: bold; }
+        #tappa-orario .moment { font-size: 0.9em; color: #888; text-transform: uppercase;}
+        
+        /* Stile per le incisioni storiche */
+        .incisione-container {
+            margin: 15px 0 25px 0;
+            text-align: center;
+        }
+        .incisione-storica {
+            width: 100%;
+            border: 2px solid #d4af37;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            transition: transform 0.3s ease;
+        }
+        .incisione-storica:hover {
+            transform: scale(1.02);
+        }
+        .didascalia-immagine {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 8px;
+            font-style: italic;
         }
 
-        small { color: #888; }
+        /* Sezioni Dinamiche */
+        .esperienza-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #111;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+        }
+        
+        .esperienza-section h3 { color: #d4af37; margin-bottom: 15px; }
+        .esperienza-section p { margin-bottom: 10px; line-height: 1.6; color: #ccc;}
+        
+        /* Audio Player */
+        .music-player {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            margin: 20px 0;
+        }
+        .music-player h4 { margin-bottom: 15px; font-size: 1.2em; color: #d4af37;}
+        .music-player audio { width: 100%; margin-bottom: 10px; }
+        .music-description { font-size: 0.9em; line-height: 1.6; font-style: italic; color: #aaa;}
+        
+        /* Citazione */
+        .citazione-box {
+            background: #111;
+            border-left: 4px solid #8b7322;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .citazione-text { font-size: 1.2em; font-style: italic; line-height: 1.7; color: #d4af37; margin-bottom: 10px; }
+        .citazione-author { text-align: right; color: #888; font-size: 0.95em; }
+        
+        /* Atmosfera Grid */
+        .atmosfera-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .atmosfera-item {
+            background: #222;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+        .atmosfera-item .icon { font-size: 2em; margin-bottom: 5px; }
+        .atmosfera-item .label { font-size: 0.85em; color: #888; margin-bottom: 5px; }
+        .atmosfera-item .value { font-weight: bold; color: #fff; }
+        
+        /* Navigazione Tappe */
+        #tappa-navigation { display: flex; justify-content: space-between; margin-top: 30px; gap: 15px; }
+        .nav-btn {
+            flex: 1; padding: 15px; border: none; border-radius: 5px;
+            font-size: 1em; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .nav-btn.prev { background: #333; color: white; }
+        .nav-btn.prev:hover { background: #444; }
+        .nav-btn.next { background: #d4af37; color: #000; }
+        .nav-btn.next:hover { background: #b5952f; transform: translateX(5px); }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none;}
+
     </style>
 </head>
 <body>
-
-<div id="sidebar">
-    <h1>Piranesi</h1>
-    <p style="color: #a3a3a3; font-size: 0.9em; margin-top: -10px; margin-bottom: 25px;">Tour Virtuale: Magnificenza Romana</p>
-    <div id="timeline"></div>
-</div>
-
-<div id="main-content">
-    <div class="progress-bar" id="progress"></div>
-    <div id="map"></div>
-    <div id="details">
-        <h2 id="tappa-nome">Seleziona una tappa per iniziare il tour</h2>
-        <p id="tappa-desc">Esplora le 4 tappe fondamentali dell'itinerario piranesiano cliccando sul menu a sinistra.</p>
-        <div id="tappa-esperienza"></div>
+    <div id="navbar">
+        <h1>🏛️ Tour Virtuale: Piranesi</h1>
+        <div id="nav-buttons">
+            <button onclick="showView('home')">Home Itinerari</button>
+            <button id="back-to-itinerary-btn" onclick="showView('itinerary')" style="display:none;">Torna alla Mappa</button>
+        </div>
     </div>
-</div>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-    let currentData = null;
-    let markers = [];
     
-    // Inizializzazione mappa
-    let map = L.map('map').setView([41.8902, 12.4850], 14);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-
-    async function initApp() {
-        try {
-            const response = await fetch('data.json');
-            const data = await response.json();
-            currentData = data.itinerari[0];
+    <div id="home-view" class="view active">
+        <h2>Itinerari Storici e Architettonici</h2>
+        <p class="subtitle">Esplora l'ingegneria e la magnificenza di Roma attraverso lo sguardo dei grandi maestri.</p>
+        <div id="itinerari-container" class="itinerari-grid"></div>
+    </div>
+    
+    <div id="itinerary-view" class="view">
+        <div id="timeline-sidebar">
+            <div id="timeline-title">Le Tappe del Sublime</div>
+            <div id="progress-bar"><div id="progress-fill"></div></div>
+            <div id="timeline-items"></div>
+        </div>
+        
+        <div id="itinerary-content">
+            <div id="map-container"><div id="map"></div></div>
+            
+            <div id="tappa-details">
+                <div id="tappa-header">
+                    <div id="tappa-numero"></div>
+                    <div id="tappa-nome">
+                        <h2></h2>
+                        <p class="descrizione-breve" style="color: #aaa; margin-top: 5px;"></p>
+                    </div>
+                    <div id="tappa-orario">
+                        <div class="time"></div>
+                        <div class="moment"></div>
+                    </div>
+                </div>
+                
+                <div id="tappa-content"></div>
+                
+                <div id="tappa-navigation">
+                    <button class="nav-btn prev" onclick="previousTappa()">← Tappa Precedente</button>
+                    <button class="nav-btn next" onclick="nextTappa()">Tappa Successiva →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        let itinerariData = null;
+        let currentItinerario = null;
+        let currentTappaIndex = 0;
+        let map = null;
+        let markers = [];
+        let routeLine = null;
+        
+        const momentIcons = {
+            'alba': '🌅', 'mattino': '☀️', 'mezzogiorno': '🌞',
+            'pomeriggio': '🌤️', 'primo pomeriggio': '🌤️', 'tramonto': '🌆', 'crepuscolo': '🌆', 'sera': '🌃'
+        };
+        
+        async function init() {
+            await loadItinerariData();
+            renderItinerariCards();
+        }
+        
+        async function loadItinerariData() {
+            try {
+                const response = await fetch('data.json');
+                if (!response.ok) throw new Error('File JSON non trovato');
+                const data = await response.json();
+                itinerariData = data.itinerari;
+            } catch (error) {
+                console.error('Errore:', error);
+                document.getElementById('home-view').innerHTML += `<p style="color:red; text-align:center;">Errore caricamento dati. Assicurati di usare Live Server e che il file data.json sia presente.</p>`;
+            }
+        }
+        
+        function renderItinerariCards() {
+            const container = document.getElementById('itinerari-container');
+            container.innerHTML = '';
+            
+            itinerariData.forEach(itinerario => {
+                const card = document.createElement('div');
+                card.className = 'itinerario-card';
+                card.onclick = () => startItinerario(itinerario.id);
+                
+                card.innerHTML = `
+                    <div class="card-image" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)), url('${itinerario.immagine_copertina || 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=400&h=200'}')">                        
+                        <div class="card-badge">${itinerario.categoria}</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>${itinerario.nome}</h3>
+                        <p class="card-subtitle">${itinerario.sottotitolo}</p>
+                        <p class="card-description">${itinerario.descrizione}</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat"><div class="stat-value">⏱️ ${itinerario.durata_totale_ore}h</div><div class="stat-label">Durata</div></div>
+                            <div class="stat"><div class="stat-value">📍 ${itinerario.tappe.length}</div><div class="stat-label">Tappe</div></div>
+                            <div class="stat"><div class="stat-value">🚶 ${itinerario.distanza_totale_km}km</div><div class="stat-label">Distanza</div></div>
+                        </div>
+                        <button class="card-button">Inizia Esplorazione →</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        function startItinerario(itinerarioId) {
+            currentItinerario = itinerariData.find(it => it.id === itinerarioId);
+            if (!currentItinerario) return;
+            currentTappaIndex = 0;
+            showView('itinerary');
+            initMap();
             renderTimeline();
-            loadTappa(0); 
-        } catch (e) { 
-            console.error("Errore caricamento data.json:", e); 
-            document.getElementById('tappa-desc').innerHTML = "<span style='color:red'>Errore caricamento dati. Controlla il nome del file (data.json) e usa Live Server.</span>";
+            loadTappa(0);
         }
-    }
-
-    function renderTimeline() {
-        const container = document.getElementById('timeline');
-        currentData.tappe.forEach((t, i) => {
-            const div = document.createElement('div');
-            div.className = 'tappa-item';
-            div.id = `item-${i}`;
-            div.innerHTML = `<strong>${t.numero}.</strong> ${t.nome} <br> <small>${t.orario_consigliato}</small>`;
-            div.onclick = () => loadTappa(i);
-            container.appendChild(div);
-        });
-    }
-
-    function loadTappa(index) {
-        const tappa = currentData.tappe[index];
         
-        // Gestione stato attivo sidebar
-        document.querySelectorAll('.tappa-item').forEach(el => el.classList.remove('active'));
-        document.getElementById(`item-${index}`).classList.add('active');
-
-        // Aggiornamento testi e barra progresso
-        document.getElementById('tappa-nome').innerText = tappa.nome;
-        document.getElementById('tappa-desc').innerText = tappa.descrizione_storica;
-        document.getElementById('progress').style.width = ((index + 1) / currentData.tappe.length * 100) + "%";
-
-        // Aggiornamento pannello esperienza
-        const esp = document.getElementById('tappa-esperienza');
-        let citazioneText = "";
-        
-        // Recupero citazione corretta dai metadati
-        if (tappa.esperienza_culturale.letteratura) {
-            citazioneText = tappa.esperienza_culturale.letteratura.citazione;
-        } else if (tappa.esperienza_culturale.architettura) {
-            citazioneText = tappa.esperienza_culturale.architettura.citazione;
+        function showView(viewName) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(`${viewName}-view`).classList.add('active');
+            document.getElementById('back-to-itinerary-btn').style.display = viewName === 'itinerary' ? 'inline-block' : 'none';
         }
+        
+        function initMap() {
+            if (map) map.remove();
+            map = L.map('map').setView([41.8902, 12.4850], 14);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+            drawRoute();
+            addMarkers();
+        }
+        
+        function drawRoute() {
+            const coordinates = currentItinerario.tappe.map(t => t.coordinate);
+            if (routeLine) map.removeLayer(routeLine);
+            routeLine = L.polyline(coordinates, { color: '#d4af37', weight: 4, dashArray: '10, 10' }).addTo(map);
+            map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
+        }
+        
+        function addMarkers() {
+            markers.forEach(m => map.removeLayer(m));
+            markers = [];
+            currentItinerario.tappe.forEach((tappa, index) => {
+                const icon = momentIcons[tappa.momento_giornata.toLowerCase()] || '📍';
+                const marker = L.marker(tappa.coordinate, {
+                    icon: L.divIcon({ html: `<div style="font-size: 1.8em;">${icon}</div>`, className: 'custom-marker', iconSize: [35, 35] })
+                }).addTo(map);
+                marker.bindPopup(`<b>${tappa.numero}. ${tappa.nome}</b>`);
+                marker.on('click', () => loadTappa(index));
+                markers.push(marker);
+            });
+        }
+        
+        function renderTimeline() {
+            const container = document.getElementById('timeline-items');
+            container.innerHTML = '';
+            currentItinerario.tappe.forEach((tappa, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                if (index < currentTappaIndex) item.classList.add('completed');
+                else if (index === currentTappaIndex) item.classList.add('current');
+                else item.classList.add('upcoming');
+                
+                item.onclick = () => loadTappa(index);
+                item.innerHTML = `
+                    <div class="timeline-icon">${momentIcons[tappa.momento_giornata.toLowerCase()] || '📍'}</div>
+                    <div class="timeline-time">${tappa.orario_consigliato}</div>
+                    <div class="timeline-name">${tappa.numero}. ${tappa.nome}</div>
+                `;
+                container.appendChild(item);
+            });
+            document.getElementById('progress-fill').style.width = `${((currentTappaIndex + 1) / currentItinerario.tappe.length) * 100}%`;
+        }
+        
+        function loadTappa(index) {
+            currentTappaIndex = index;
+            const tappa = currentItinerario.tappe[index];
+            
+            document.getElementById('tappa-numero').textContent = tappa.numero;
+            document.querySelector('#tappa-nome h2').textContent = tappa.nome;
+            document.querySelector('#tappa-nome .descrizione-breve').textContent = tappa.descrizione_breve || tappa.descrizione_storica || '';
+            document.querySelector('#tappa-orario .time').textContent = tappa.orario_consigliato;
+            document.querySelector('#tappa-orario .moment').textContent = tappa.momento_giornata;
+            
+            renderTappaContent(tappa);
+            renderTimeline();
+            
+            map.setView(tappa.coordinate, 16, { animate: true });
+            markers.forEach(m => m.closePopup());
+            markers[index].openPopup();
+            
+            document.querySelector('.nav-btn.prev').disabled = index === 0;
+            document.querySelector('.nav-btn.next').disabled = index === currentItinerario.tappe.length - 1;
+        }
+        
+        function renderTappaContent(tappa) {
+            const container = document.getElementById('tappa-content');
+            container.innerHTML = '';
+            
+            // Mostra l'immagine dell'incisione se presente
+            if (tappa.immagine_incisione) {
+                const imgDiv = document.createElement('div');
+                imgDiv.className = 'incisione-container';
+                imgDiv.innerHTML = `
+                    <img src="${tappa.immagine_incisione}" alt="Incisione di Piranesi" class="incisione-storica">
+                    <div class="didascalia-immagine">${tappa.didascalia || ''}</div>
+                `;
+                container.appendChild(imgDiv);
+            }
+            
+            // Architettura e Arte
+            if (tappa.esperienza_culturale && tappa.esperienza_culturale.arte_visiva) {
+                const art = tappa.esperienza_culturale.arte_visiva;
+                const artDiv = document.createElement('div');
+                artDiv.className = 'esperienza-section';
+                artDiv.innerHTML = `
+                    <h3>🏛️ Architettura e Ingegneria</h3>
+                    <p><strong>Stile:</strong> ${art.stile_architettonico}</p>
+                    <p><strong>Costruzione:</strong> ${art.anno_costruzione} - <strong>Architetto/i:</strong> ${art.architetti.join(', ')}</p>
+                    <p><strong>Descrizione tecnica:</strong> ${art.descrizione}</p>
+                `;
+                container.appendChild(artDiv);
+            }
 
-        esp.innerHTML = `
-            <div class="quote-box">
-                <em style="font-size: 1.1em;">"${citazioneText}"</em><br>
-                <small style="display: block; margin-top: 10px;">— G.B. Piranesi, Vedutista e Architetto</small>
-            </div>
-            <div class="data-box">
-                <strong>Atmosfera:</strong> ${tappa.esperienza_culturale.atmosfera.emozione_target}<br>
-                <strong>Luce:</strong> ${tappa.esperienza_culturale.atmosfera.luce}
-            </div>
-        `;
-
-        // Movimento mappa e marker
-        map.setView(tappa.coordinate, 16);
-        markers.forEach(m => map.removeLayer(m));
-        const marker = L.marker(tappa.coordinate).addTo(map)
-            .bindPopup(`<b>${tappa.nome}</b>`).openPopup();
-        markers.push(marker);
-    }
-
-    initApp();
-</script>
+            // Storia e Curiosità
+            if (tappa.storia || tappa.curiosita) {
+                const storiaSec = document.createElement('div');
+                storiaSec.className = 'esperienza-section';
+                storiaSec.innerHTML = `
+                    <h3>📜 Contesto Storico</h3>
+                    ${tappa.storia ? `<p><strong>Storia:</strong> ${tappa.storia}</p>` : ''}
+                    ${tappa.curiosita ? `<p><strong>Curiosità piranesiana:</strong> ${tappa.curiosita}</p>` : ''}
+                `;
+                container.appendChild(storiaSec);
+            }
+            
+            if (tappa.esperienza_culturale) {
+                const exp = tappa.esperienza_culturale;
+                
+                // Musica
+                if (exp.musica) {
+                    const musicDiv = document.createElement('div');
+                    musicDiv.className = 'music-player';
+                    musicDiv.innerHTML = `
+                        <h4>🎵 ${exp.musica.brano_completo || exp.musica.brano}</h4>
+                        <p style="color: #ccc; font-size: 0.9em; margin-bottom: 10px;">${exp.musica.compositore || exp.musica.autore} - Tonalità: ${exp.musica.tonalita || 'N/D'}</p>
+                        <div class="music-description">${exp.musica.descrizione_musicale || ''}</div>
+                    `;
+                    container.appendChild(musicDiv);
+                }
+                
+                // Letteratura
+                if (exp.letteratura) {
+                    const litDiv = document.createElement('div');
+                    litDiv.className = 'citazione-box';
+                    litDiv.innerHTML = `
+                        <div class="citazione-text">"${exp.letteratura.citazione}"</div>
+                        <div class="citazione-author">— ${exp.letteratura.autore}, <em>${exp.letteratura.opera}</em> (${exp.letteratura.anno})</div>
+                    `;
+                    container.appendChild(litDiv);
+                }
+                
+                // Atmosfera
+                if (exp.atmosfera) {
+                    const atmDiv = document.createElement('div');
+                    atmDiv.className = 'esperienza-section';
+                    atmDiv.style.borderLeftColor = "#888";
+                    atmDiv.innerHTML = `
+                        <h3 style="color: #888;">🌤️ Atmosfera del Luogo</h3>
+                        <div class="atmosfera-grid">
+                            <div class="atmosfera-item">
+                                <div class="icon">💡</div>
+                                <div class="label">Luce</div>
+                                <div class="value">${exp.atmosfera.luce || 'N/A'}</div>
+                            </div>
+                            <div class="atmosfera-item">
+                                <div class="icon">👥</div>
+                                <div class="label">Affollamento</div>
+                                <div class="value">${exp.atmosfera.affollamento || 'N/A'}</div>
+                            </div>
+                            <div class="atmosfera-item">
+                                <div class="icon">😌</div>
+                                <div class="label">Emozione Sublime</div>
+                                <div class="value" style="color: #d4af37;">${exp.atmosfera.emozione_target || 'N/A'}</div>
+                            </div>
+                        </div>
+                        ${exp.atmosfera.consiglio_fotografico ? `<p style="margin-top: 15px; color:#aaa;"><strong>📸 Inquadratura:</strong> ${exp.atmosfera.consiglio_fotografico}</p>` : ''}
+                    `;
+                    container.appendChild(atmDiv);
+                }
+            }
+        }
+        
+        function previousTappa() { if (currentTappaIndex > 0) loadTappa(currentTappaIndex - 1); }
+        function nextTappa() { if (currentTappaIndex < currentItinerario.tappe.length - 1) loadTappa(currentTappaIndex + 1); }
+        
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
 </body>
 </html>

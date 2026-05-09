@@ -6,72 +6,297 @@
       "sottotitolo": "Magnificenza e Ingegneria delle Rovine",
       "personaggio": {
         "nome": "Giovanni Battista Piranesi",
-        "biografia_breve": "Incisore e architetto del XVIII secolo, teorico della magnificenza romana."
+        "anni": "1720-1778",
+        "professione": "Incisore, Architetto e Teorico",
+        "nazionalita": "Italiana",
+        "biografia_breve": "Celebre per le sue acqueforti drammatiche, Piranesi trasformò le rovine di Roma in visioni di straordinaria precisione ingegneristica, difendendo la superiorità costruttiva romana attraverso l'estetica del Sublime.",
+        "immagine": "assets/personaggi/piranesi.jpg",
+        "opere_correlate": [
+          "Vedute di Roma (1748-1778)",
+          "Le Antichità Romane (1756)",
+          "Della Magnificenza ed Architettura de' Romani (1761)"
+        ]
       },
-      "categoria": "Architettura",
+      "tema": "Architettura, Ingegneria e Sublime",
+      "categoria": "Arte e Cultura",
       "durata_totale_ore": 4,
+      "difficolta": "facile",
+      "immagine_copertina": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=400&h=200&auto=format&fit=crop",
       "distanza_totale_km": 3.5,
+      "periodo_consigliato": "Autunno (temperature miti e luce radente)",
+      "stagione_migliore": ["settembre", "ottobre", "novembre"],
+      "descrizione": "Un viaggio nel 'Sublime' architettonico. Dalla sua unica opera fisica sull'Aventino, scendendo tra le rovine erose del Colosseo e del Foro Romano, per concludere con l'analisi statica della perfezione intatta del Pantheon.",
+      "note_logistiche": "Si consiglia di iniziare nel primo pomeriggio per cogliere i migliori contrasti di luce. Scarpe comode per il tratto tra l'Aventino e il Colosseo.",
+      "accessibilita": "Il percorso si snoda nel centro storico. Possibili dislivelli sul Colle Aventino, ma servito da marciapiedi e strade asfaltate.",
+      "costo_stimato": "Gratuito (esterni), eccetto ingresso Colosseo/Foro se si desidera visita interna.",
       "tappe": [
         {
           "numero": 1,
-          "nome": "Piazza dei Cavalieri di Malta",
-          "coordinate": [41.8825, 12.4784],
+          "poi_id": "cavalieri_malta_piranesi",
           "orario_consigliato": "14:30",
-          "descrizione_storica": "L'unica opera architettonica realizzata da Piranesi. Una piazza-teatro carica di simboli esoterici.",
+          "momento_giornata": "primo pomeriggio",
+          "durata_visita_min": 45,
+          "coordinate": [41.8825, 12.4784],
+          "nome": "Piazza dei Cavalieri di Malta",
+          "descrizione_breve": "L'unica opera architettonica fisica realizzata da Piranesi. Una piazza-teatro esoterica sull'Aventino.",
+          "immagine_incisione": "immagini/1_malta.jpg",
+          "didascalia": "G.B. Piranesi, Fantasia Architettonica (L'estetica del Sublime)",
+          "indicazioni_arrivo": "Metro B Circo Massimo + 15 min a piedi salendo il colle Aventino (Via di Santa Sabina).",
           "esperienza_culturale": {
-            "letteratura": {
-              "opera": "Santa Maria del Priorato",
-              "citazione": "Qui la pietra non è solo muro, ma un apparato scenografico che parla attraverso i simboli."
+            "musica": {
+              "movimento": "Adagio",
+              "brano_completo": "Adagio in Sol Minore",
+              "compositore": "Tomaso Albinoni",
+              "durata_sec": 480,
+              "tonalita": "Sol minore",
+              "organico": "Archi e organo",
+              "anno_composizione": 1708,
+              "descrizione_musicale": "Gli archi lenti e solenni creano un'atmosfera di sospensione temporale, un respiro lento che si adatta perfettamente alla decifrazione dei complessi simboli navali e massonici nascosti nelle steli della piazza.",
+              "spotify_url": "https://open.spotify.com/track/example",
+              "youtube_url": "https://www.youtube.com/watch?v=example",
+              "note_ascolto": "Da ascoltare osservando il famoso buco della serratura per isolarsi dai rumori della strada."
             },
-            "musica": { "brano": "Adagio in Sol Minore", "autore": "T. Albinoni" },
-            "atmosfera": { "emozione_target": "Mistero" }
+            "letteratura": {
+              "citazione": "Qui la pietra non è solo muro, ma un apparato scenografico che parla attraverso i simboli della gloria antica.",
+              "autore": "G.B. Piranesi",
+              "opera": "Santa Maria del Priorato",
+              "anno": 1764,
+              "contesto": "Piranesi progetta l'ingresso al Priorato di Malta come un'esperienza visiva tra armi romane e riferimenti templari."
+            },
+            "atmosfera": {
+              "momento": "primo pomeriggio",
+              "luce": "luce radente pomeridiana, ombre delineate",
+              "suoni_ambiente": [
+                "vento tra i cipressi",
+                "passi sul selciato",
+                "silenzio del colle Aventino"
+              ],
+              "temperatura_stimata": "20°C",
+              "affollamento": "basso/moderato (fila per il buco della serratura)",
+              "consiglio_fotografico": "Allineare l'obiettivo perfettamente al centro della serratura per catturare la cupola di San Pietro.",
+              "emozione_target": "Mistero e Scoperta"
+            },
+            "arte_visiva": {
+              "stile_architettonico": "Neoclassicismo piranesiano / Eclettismo",
+              "architetti": ["Giovanni Battista Piranesi"],
+              "anno_costruzione": "1764-1766",
+              "committente": "Cardinale Giovan Battista Rezzonico",
+              "descrizione": "Una piazza circondata da obelischi e steli decorate con trofei militari, strumenti musicali antichi e simboli dell'Ordine di Malta."
+            }
+          },
+          "storia": "Piranesi fu incaricato dal Cardinale Rezzonico, nipote di Papa Clemente XIII, di rinnovare la chiesa e la piazza. Trasformò l'area in un capolavoro di simbologia esoterica e militare.",
+          "curiosita": "Piranesi è sepolto proprio all'interno della chiesa di Santa Maria del Priorato, dietro la piazza da lui progettata. Il 'buco della serratura' crea un cannocchiale ottico voluto dall'artista.",
+          "metadata": {
+            "accessibilita": "Piazza pubblica, sempre accessibile",
+            "orari_standard": "24/7 (per la piazza)",
+            "servizi": ["Giardino degli Aranci nelle vicinanze"]
           }
         },
         {
           "numero": 2,
-          "nome": "Colosseo",
-          "coordinate": [41.8902, 12.4922],
+          "poi_id": "colosseo_piranesi",
           "orario_consigliato": "15:30",
-          "descrizione_storica": "Simbolo del Sublime e della forza del tempo che erode la pietra.",
+          "momento_giornata": "pomeriggio",
+          "durata_visita_min": 60,
+          "coordinate": [41.8902, 12.4922],
+          "nome": "Il Colosseo",
+          "descrizione_breve": "La rovina sublime: una montagna di travertino erosa, che Piranesi rappresenta come divorata dal tempo e dalla natura.",
+          "immagine_incisione": "immagini/2_colosseo.jpg",
+          "didascalia": "G.B. Piranesi, Veduta dell'Anfiteatro Flavio detto il Colosseo",
+          "indicazioni_arrivo": "Dall'Aventino: 20 min a piedi scendendo verso Via di San Gregorio, fiancheggiando il Palatino.",
           "esperienza_culturale": {
-            "letteratura": {
-              "opera": "Le Antichità Romane",
-              "citazione": "Rovine che superano in grandezza le città dei viventi."
+            "musica": {
+              "movimento": "I. Allegro con brio",
+              "brano_completo": "Sinfonia n. 3 'Eroica'",
+              "compositore": "Ludwig van Beethoven",
+              "durata_sec": 900,
+              "tonalita": "Mi bemolle maggiore",
+              "organico": "Orchestra sinfonica",
+              "anno_composizione": 1804,
+              "descrizione_musicale": "La potenza orchestrale dirompente riflette la colossale mole dell'Anfiteatro. Gli accenti eroici celebrano la resistenza dell'ingegneria romana contro l'inesorabile avanzare dei secoli e l'erosione naturale.",
+              "spotify_url": "https://open.spotify.com/track/example",
+              "youtube_url": "https://www.youtube.com/watch?v=example",
+              "note_ascolto": "Da ascoltare ammirando la facciata esterna superstite per cogliere la scala monumentale dell'edificio."
             },
-            "musica": { "brano": "Sinfonia n. 3", "autore": "Beethoven" },
-            "atmosfera": { "emozione_target": "Sublime" }
+            "letteratura": {
+              "citazione": "Rovine che superano in grandezza le città dei viventi. Osservate la tessitura dei blocchi che hanno vinto i secoli senza bisogno di malta.",
+              "autore": "G.B. Piranesi",
+              "opera": "Le Antichità Romane",
+              "anno": 1756,
+              "contesto": "L'autore commenta la precisione del taglio delle pietre e la solidità delle strutture ad arco dell'ingegneria romana."
+            },
+            "atmosfera": {
+              "momento": "pomeriggio",
+              "luce": "luce forte, forti contrasti di chiaroscuro",
+              "suoni_ambiente": [
+                "brusio della folla",
+                "traffico cittadino in lontananza",
+                "artisti di strada"
+              ],
+              "temperatura_stimata": "22°C",
+              "affollamento": "molto alto",
+              "consiglio_fotografico": "Cercare le inquadrature dal basso verso l'alto per esagerare le proporzioni, come nelle acqueforti.",
+              "emozione_target": "Sublime e Malinconia"
+            },
+            "arte_visiva": {
+              "stile_architettonico": "Architettura Romana",
+              "architetti": ["Sconosciuto"],
+              "anno_costruzione": "70-80 d.C.",
+              "committente": "Imperatore Vespasiano (Dinastia Flavia)",
+              "descrizione": "Il più grande anfiteatro del mondo, costruito in travertino, tufo e laterizio, caratterizzato da archi sovrapposti incorniciati da semicolonne."
+            }
+          },
+          "storia": "Nelle incisioni di Piranesi, il Colosseo non è recintato né ripulito come oggi, ma è una rovina romantica, imponente e coperta di vegetazione selvaggia.",
+          "curiosita": "Piranesi documentò con estrema precisione botanica le decine di specie di piante ed erbe infestanti che crescevano tra i ruderi prima dei restauri ottocenteschi.",
+          "metadata": {
+            "accessibilita": "Piazzale accessibile (interno a pagamento)",
+            "orari_standard": "08:30-Tramonto",
+            "servizi": ["Metro B", "Biglietteria", "Punti ristoro"]
           }
         },
         {
           "numero": 3,
-          "nome": "Foro Romano",
-          "coordinate": [41.8925, 12.4853],
+          "poi_id": "foro_romano_piranesi",
           "orario_consigliato": "16:30",
-          "descrizione_storica": "Il Campo Vaccino, dove la gloria di Roma emergeva dal fango.",
+          "momento_giornata": "crepuscolo",
+          "durata_visita_min": 45,
+          "coordinate": [41.8925, 12.4853],
+          "nome": "Foro Romano (Campo Vaccino)",
+          "descrizione_breve": "Il cuore dell'antica Roma. Ai tempi di Piranesi era una valle sepolta chiamata 'Campo Vaccino'.",
+          "immagine_incisione": "immagini/3_foro.jpg",
+          "didascalia": "G.B. Piranesi, Veduta di Campo Vaccino (Foro Romano)",
+          "indicazioni_arrivo": "A piedi dal Colosseo percorrendo Via dei Fori Imperiali fino a largo Corrado Ricci.",
           "esperienza_culturale": {
-            "letteratura": {
-              "opera": "Veduta del Campo Vaccino",
-              "citazione": "La gloria di Roma giace sotto i piedi dei pastori."
+            "musica": {
+              "movimento": "Lent et douloureux",
+              "brano_completo": "Gymnopédie No. 1",
+              "compositore": "Erik Satie",
+              "durata_sec": 195,
+              "tonalita": "Re maggiore / Si minore",
+              "organico": "Pianoforte solo",
+              "anno_composizione": 1888,
+              "descrizione_musicale": "Il pianoforte lento, spoglio e ipnotico evoca il senso di vuoto e la profonda malinconia per un impero sepolto sotto metri di terra destinata al pascolo delle greggi.",
+              "spotify_url": "https://open.spotify.com/track/example",
+              "youtube_url": "https://www.youtube.com/watch?v=example",
+              "note_ascolto": "Passeggiare lentamente lungo Via dei Fori Imperiali osservando le colonne che spuntano dal terreno."
             },
-            "musica": { "brano": "Gymnopédie No. 1", "autore": "E. Satie" },
-            "atmosfera": { "emozione_target": "Riflessione" }
+            "letteratura": {
+              "citazione": "La gloria di Roma giace sotto i piedi dei pastori, in attesa di essere riscoperta dalla precisione scientifica della linea dell'incisore.",
+              "autore": "G.B. Piranesi",
+              "opera": "Vedute di Roma",
+              "anno": 1748,
+              "contesto": "Una riflessione sull'abbandono del cuore politico dell'impero, ormai ridotto a pascolo."
+            },
+            "atmosfera": {
+              "momento": "crepuscolo",
+              "luce": "luce calda pre-tramonto, riverberi dorati sui marmi",
+              "suoni_ambiente": [
+                "calpestio del pietrisco",
+                "campane delle chiese vicine"
+              ],
+              "temperatura_stimata": "19°C",
+              "affollamento": "medio",
+              "consiglio_fotografico": "Catturare l'allineamento delle tre colonne del Tempio dei Dioscuri stagliate contro il cielo.",
+              "emozione_target": "Riflessione Storica"
+            },
+            "arte_visiva": {
+              "stile_architettonico": "Architettura Romana (stratificata)",
+              "architetti": ["Multipli"],
+              "anno_costruzione": "VIII sec. a.C. - VII sec. d.C.",
+              "committente": "Vari Imperatori e Consoli",
+              "descrizione": "Un complesso palinsesto di piazze, templi e basiliche civili che costituiva il centro della vita pubblica romana."
+            }
+          },
+          "storia": "Nel Settecento il livello del suolo era più alto di svariati metri rispetto agli scavi attuali, tanto che le arcate di Settimio Severo erano interrate a metà. Il luogo era chiamato Campo Vaccino perché usato come pascolo.",
+          "curiosita": "Le incisioni di Piranesi sono state così precise e dettagliate da essere usate dagli archeologi del XIX secolo come vere e proprie mappe per capire dove iniziare a scavare.",
+          "metadata": {
+            "accessibilita": "Visibile dalla strada (Via dei Fori Imperiali), interno a pagamento",
+            "orari_standard": "09:00-Tramonto",
+            "servizi": ["Punti panoramici", "Pannelli informativi"]
           }
         },
         {
           "numero": 4,
-          "nome": "Pantheon",
-          "coordinate": [41.8986, 12.4769],
+          "poi_id": "pantheon_piranesi",
           "orario_consigliato": "17:30",
-          "descrizione_storica": "Il culmine dell'ingegneria antica studiato da Piranesi per la sua statica millimetrica.",
+          "momento_giornata": "tramonto",
+          "durata_visita_min": 30,
+          "coordinate": [41.8986, 12.4769],
+          "nome": "Il Pantheon",
+          "descrizione_breve": "Il culmine dell'ingegneria antica. Piranesi ne analizzò la statica della cupola con precisione millimetrica.",
+          "immagine_incisione": "immagini/4_pantheon.jpg",
+          "didascalia": "G.B. Piranesi, Veduta del Pantheon d'Agrippa",
+          "indicazioni_arrivo": "A piedi dal Foro Romano passando per Via del Corso e svoltando in Via del Seminario.",
           "esperienza_culturale": {
-            "letteratura": {
-              "opera": "Osservazioni sopra la Lettera di M. Mariette",
-              "citazione": "Questa mole non è solo di sasso, è di calcolo."
+            "musica": {
+              "movimento": "Toccata",
+              "brano_completo": "Toccata e Fuga in Re Minore (BWV 565)",
+              "compositore": "Johann Sebastian Bach",
+              "durata_sec": 540,
+              "tonalita": "Re minore",
+              "organico": "Organo a canne",
+              "anno_composizione": "1704 (circa)",
+              "descrizione_musicale": "Le architetture sonore, complesse e rigorosamente matematiche del contrappunto di Bach si sposano perfettamente con il calcolo perfetto del calcestruzzo romano usato per sorreggere l'immane cupola.",
+              "spotify_url": "https://open.spotify.com/track/example",
+              "youtube_url": "https://www.youtube.com/watch?v=example",
+              "note_ascolto": "Iniziare l'ascolto appena varcata la soglia, guardando immediatamente verso l'oculo aperto."
             },
-            "musica": { "brano": "Toccata e Fuga", "autore": "J.S. Bach" },
-            "atmosfera": { "emozione_target": "Stupore Tecnico" }
+            "letteratura": {
+              "citazione": "Questa mole non è solo di sasso, è di calcolo. La cupola regge perché il vuoto è stato pesato con sapienza e il caementicium alleggerito gradualmente verso l'oculo.",
+              "autore": "G.B. Piranesi",
+              "opera": "Osservazioni sopra la Lettera di M. Mariette",
+              "anno": 1765,
+              "contesto": "Piranesi difende la superiorità tecnica dei Romani contro le tesi dei filogreci francesi."
+            },
+            "atmosfera": {
+              "momento": "tramonto",
+              "luce": "raggio obliquo dal tramonto che penetra dall'oculo centrale",
+              "suoni_ambiente": [
+                "rimbombo delle voci sotto la cupola",
+                "scroscio d'acqua dalla piazza"
+              ],
+              "temperatura_stimata": "18°C",
+              "affollamento": "alto",
+              "consiglio_fotografico": "Catturare il fascio di luce polverosa che attraversa l'interno della rotonda.",
+              "emozione_target": "Stupore Tecnico"
+            },
+            "arte_visiva": {
+              "stile_architettonico": "Architettura Romana",
+              "architetti": ["Apollodoro di Damasco (presunto)"],
+              "anno_costruzione": "118-125 d.C.",
+              "committente": "Imperatore Adriano",
+              "descrizione": "Edificio templare formato da un pronao ottastilo collegato a una rotonda sormontata dalla più grande cupola in calcestruzzo non armato mai costruita."
+            }
+          },
+          "storia": "Piranesi 'scorticò' idealmente il Pantheon nei suoi disegni tecnici, asportando virtualmente l'intonaco per rivelare il geniale sistema di archi di scarico in mattoni nascosti nei muri.",
+          "curiosita": "La sezione trasversale del Pantheon disegnata da Piranesi evidenzia la graduale diminuzione dello spessore e del peso dei materiali (dal travertino alla leggera pietra pomice vicino all'oculo) ed è ancora oggi studiata nei corsi di ingegneria.",
+          "metadata": {
+            "accessibilita": "Accessibile a tutti (ingresso a pagamento, gratuito prima domenica del mese)",
+            "orari_standard": "09:00-19:00",
+            "servizi": ["Audioguide", "Piazza pedonale esterna"]
           }
         }
+      ],
+      "mappa_percorso": {
+        "polyline_encoded": "esempio_codice_polyline",
+        "colore_percorso": "#d4af37",
+        "stile_linea": "solid"
+      },
+      "consigli_pratici": [
+        "Portare uno smartphone ben carico: il GPS e lo schermo acceso consumano batteria.",
+        "Avere cuffie a isolamento acustico per immergersi nelle atmosfere musicali classiche.",
+        "Scarpe da ginnastica o da trekking urbano (le vie attorno al Foro sono lastricate a sampietrini)."
+      ],
+      "migliore_periodo_anno": "Metà autunno (Ottobre-Novembre) per cogliere i cieli nuvolosi e i forti contrasti di chiaroscuro piranesiano.",
+      "sconsigliato": [
+        "Mesi estivi centrali (Luglio, Agosto) per il caldo eccessivo nel Foro Romano."
+      ],
+      "cosa_portare": [
+        "Smartphone",
+        "Auricolari Bluetooth",
+        "Borraccia termica",
+        "Powerbank",
+        "Occhiali da sole"
       ]
     }
   ]
